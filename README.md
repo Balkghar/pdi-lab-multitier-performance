@@ -1,5 +1,4 @@
-Study case - Multitier application performance
-==============================================
+# Study case - Multitier application performance
 
 The learning goals of this lab are:
 
@@ -7,13 +6,11 @@ The learning goals of this lab are:
 - improve the throughtput of a multitier application,
 - reduce the response time of a multitier application.
 
-
-Introduction
-------------
+## Introduction
 
 A Web application provides a service to generate maps with real-time air pollution data. The structure of the application is shown below.
 
-![](./architecture.svg)
+![FAUTUNTEXTE](./architecture.svg)
 
 - The frontend is a Web API that accepts GET requests with country names such as `/airquality?country=france`. Supported countries are Switzerland, France, Germany, Italy, Spain (in lowercase).
 - It forwards the requests to the compute module, which performs the main work.
@@ -33,7 +30,6 @@ For this, you will need to:
 - analyze the performance metrics,
 - devise and implement strategies to improve the performance.
 
-
 ### Data freshness
 
 The generated air pollution maps are based on two data sources with different freshness requirements:
@@ -41,9 +37,7 @@ The generated air pollution maps are based on two data sources with different fr
 - The air pollution measurement data changes constantly and must be fetched in real-time from the database.
 - Maps from the external service only change every hour, but must be up-to-date with the latest version.
 
-
-Observability
--------------
+## Observability
 
 The Web API (file `api/app.py`) and the compute module (file `compute/app.py`) are already instrumented with Prometheus metrics.
 
@@ -53,9 +47,7 @@ You need to set up a monitoring stack to collect and visualize these metrics usi
 - Configure Prometheus to scrape the metrics both `http://api/metrics` and `http://compute/metrics`.
 - Create a Grafana dashboard with a single time series graph that shows all the duration metrics from both services.
 
-
-Maximum throughput measurement
-------------------------------
+## Maximum throughput measurement
 
 Configure Locust to generate synthetic HTTP traffic that performs requests to the Web API. Each user should wait 1 second between requests.
 
@@ -67,9 +59,7 @@ Check that the system is stable under this workload.
 
 Use this workload for the rest of the lab.
 
-
-Performance analysis
---------------------
+## Performance analysis
 
 Determine the two types of bottlenecks in the system:
 
@@ -82,9 +72,7 @@ Use the Grafana dashboard to analyze the request duration metrics.
 
 At the end of this step, you should have identified all slow and saturated components.
 
-
-Improving the throughput
-------------------------
+## Improving the throughput
 
 The throughput is limited by the bottleneck component, i.e., the component with the highest utilization.
 
@@ -94,9 +82,7 @@ You can use features provided by Docker Compose to achieve this goal.
 
 After the change, measure the maximum throughput again using Locust. Did it improve?
 
-
-Improving the response time
----------------------------
+## Improving the response time
 
 The response time is mainly affected by the slow components. You've already identified them in the performance analysis step.
 
@@ -106,9 +92,7 @@ This will require more work than improving the throughput. You may need to intro
 
 After the change, measure the response time again using Locust. Did it improve?
 
-
-Report
-------
+## Report
 
 > [!IMPORTANT]
 > Document all steps and the achieved results in a file named `Report.md`. Add a conclusion with what you learned in this lab.
