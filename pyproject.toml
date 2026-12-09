@@ -1,0 +1,21 @@
+[project]
+name = "pdi-lab-multitier-performance"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Hugo Germano", email = "hugo@germa.no" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "locust>=2.48.0",
+    "numpy>=2.5.5",
+    "prometheus-client>=0.26.0",
+]
+
+[project.scripts]
+pdi-lab-multitier-performance = "pdi_lab_multitier_performance:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
